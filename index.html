@@ -307,6 +307,15 @@
   .guestbook-btn:active{transform:translateY(1px)}
   .guestbook-btn:focus-visible{outline:2px dashed var(--lime);outline-offset:4px}
 
+  .guestbook-form{display:grid;gap:14px;min-width:min(420px,100%)}
+  .guestbook-form label{display:grid;gap:6px;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--lime-soft)}
+  .guestbook-form input,.guestbook-form textarea{width:100%;box-sizing:border-box;border:1px solid #5A7A66;background:#fff;color:var(--forest-deep);font-family:var(--sans);font-size:16px;padding:13px 14px;border-radius:12px}
+  .guestbook-form textarea{min-height:110px;resize:vertical}
+  .guestbook-form button{cursor:pointer;border:1px solid #A8C22A;background:var(--lime);color:var(--forest-deep);font-family:var(--sans);font-weight:800;font-size:16px;padding:14px 26px;border-radius:999px}
+  .guestbook-form button:disabled{opacity:.6;cursor:wait}
+  .guestbook-status{margin:0!important;font-size:14px!important;min-height:1.5em}
+  .hp{position:absolute;left:-9999px;opacity:0;height:0;overflow:hidden}
+
   footer{padding:56px 0 64px;text-align:center}
   footer .wm{font-family:var(--serif);font-weight:800;font-size:44px;color:var(--forest)}
   footer .wm i{font-style:normal;color:var(--lime)}
@@ -670,12 +679,19 @@
       <p class="sub">有任何意见，可以 comment 到我们的 Notion page —— 活动想法、周边建议、想打的球局，都欢迎留言告诉我们。</p>
       <div class="guestbook-card">
         <div>
-          <div class="lbl">NOTION · DEUCE CLUB</div>
+          <div class="lbl">GUESTBOOK · DEUCE CLUB</div>
           <div class="g-title">有任何意见，留言告诉我们</div>
-          <p>点下面的按钮，去 <b>DEUCE CLUB 的 Notion 页面</b>留言。你的每一条意见，我们都会认真看。</p>
-          <p class="login-note">小提示：留言时可能需要先登录你的 Notion 账号；没有账号的话，可以在 Notion 页面免费注册后再 comment。</p>
+          <p>活动想法、周边建议、想打的球局，都欢迎留言。填好姓名、Email 和留言，提交后会直接导入我们的 Notion。</p>
+          <p class="login-note">不用登录 Notion。Email 只用来回复你，不会公开显示。</p>
         </div>
-        <a class="guestbook-btn" href="https://dazzling-flavor-72b.notion.site/DEUCE-CLUB-4297fbb00e7d8134a4e1d7db26fb9b41" target="_blank" rel="noopener noreferrer">去 Notion 留言 ↗</a>
+        <form class="guestbook-form" id="guestbookForm" novalidate>
+          <label>姓名 NAME<input name="name" type="text" maxlength="80" required autocomplete="name" placeholder="你的姓名"></label>
+          <label>EMAIL<input name="email" type="email" maxlength="160" required autocomplete="email" placeholder="you@example.com"></label>
+          <label>留言 COMMENT<textarea name="comment" maxlength="1900" required placeholder="写下你的意见…"></textarea></label>
+          <label class="hp" aria-hidden="true">Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+          <button type="submit" id="guestbookSubmit">提交留言 →</button>
+          <p class="guestbook-status" id="guestbookStatus" role="status" aria-live="polite"></p>
+        </form>
       </div>
     </div>
   </section>
@@ -790,6 +806,26 @@
   window.addEventListener('scroll', request, {passive:true});
   window.addEventListener('resize', request);
   update();
+})();
+</script>
+<script>
+(function(){
+  var form=document.getElementById('guestbookForm'); if(!form) return;
+  var btn=document.getElementById('guestbookSubmit'), status=document.getElementById('guestbookStatus');
+  form.addEventListener('submit', async function(e){
+    e.preventDefault();
+    var fd=new FormData(form);
+    var payload={name:(fd.get('name')||'').toString().trim(),email:(fd.get('email')||'').toString().trim(),comment:(fd.get('comment')||'').toString().trim(),website:(fd.get('website')||'').toString()};
+    if(!payload.name||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)||!payload.comment){status.textContent='请填好姓名、有效的 Email 和留言。';return;}
+    btn.disabled=true; btn.textContent='提交中…'; status.textContent='';
+    try{
+      var r=await fetch('https://deuce-ball-machine-survey.vercel.app/api/comment',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+      var d=await r.json().catch(function(){return{}});
+      if(!r.ok||!d.ok) throw new Error(d.error||'提交失败，请稍后再试');
+      form.reset(); status.textContent='✅ 留言已提交，谢谢你！我们会认真看。';
+    }catch(err){ status.textContent='❌ '+(err.message||'提交失败，请稍后再试'); }
+    btn.disabled=false; btn.textContent='提交留言 →';
+  });
 })();
 </script>
 </body>
