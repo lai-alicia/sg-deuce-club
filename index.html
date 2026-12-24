@@ -186,6 +186,15 @@
   .copy-btn{cursor:pointer;border:1px solid var(--forest);background:var(--forest);color:var(--cream);font-family:var(--sans);font-weight:700;font-size:14px;padding:10px 18px;border-radius:999px;letter-spacing:.06em}
   .copy-btn:active{transform:translateY(1px)}
   .copy-btn.copied{background:var(--lime);color:var(--forest-deep);border-color:#A8C22A}
+  .trial-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:1px solid #A8C22A;background:var(--lime);color:var(--forest-deep);font-family:var(--sans);font-weight:700;font-size:14px;padding:10px 18px;border-radius:999px;letter-spacing:.06em;text-decoration:none;white-space:nowrap}
+  .trial-btn:hover{background:var(--lime-soft)}
+  .trial-btn:focus-visible{outline:2px dashed var(--forest);outline-offset:3px}
+  .trial-btn:active{transform:translateY(1px)}
+  .founder-card .wechat-contact .wc-note{flex-basis:100%}
+  .founder-card .wechat-contact .wc-lbl{flex-basis:100%}
+  .founder-card .wc-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px}
+  .founder-card .wc-row .copy-btn,.founder-card .wc-row .trial-btn{white-space:nowrap;padding:10px 16px}
+  @media(min-width:1024px){.founder-card .wc-row{flex-wrap:nowrap}}
   .service-poster{margin:22px 0 0;border:1px solid var(--forest);background:var(--paper)}
   .service-poster img{width:100%}
   .service-poster figcaption{padding:16px 20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;justify-content:space-between}
@@ -410,7 +419,6 @@
         <a class="hero-btn primary" href="https://wa.me/6583358507?text=Hi%20Li%20Yan%2C%20I%27d%20like%20to%20book%20a%20tennis%20trial%20with%20SG%20DEUCE%20CLUB." target="_blank" rel="noopener" aria-label="Book a Trial — WhatsApp 李琰 at +65 8335 8507">Book a Trial <span aria-hidden="true">→</span></a>
         <a class="hero-btn ghost" href="#founder"><span aria-hidden="true">▷</span> Explore Coaching</a>
       </div>
-      <p class="hero-note">Tap <strong>Book a Trial</strong> to WhatsApp 李琰 at <strong>+65 8335 8507</strong> — your trial message is pre-filled, just hit send. 点一下即可 WhatsApp 李琰，信息已预填，发送即可预约试课。</p>
     </div>
     <div class="ball-track">
       <div class="court-line" aria-hidden="true"></div>
@@ -482,9 +490,12 @@
           <p>服装穿在身上，摄影留住瞬间，发球机陪你苦练，雪山庄园等你远行 —— 欢迎加入 DEUCE CLUB，和我们一起打球。</p>
           <div class="wechat-contact">
             <span class="wc-lbl">主理人 / 网球教练微信 · WECHAT</span>
-            <span class="wc-id" id="founderWechatId">li092211</span>
-            <button type="button" class="copy-btn" data-copy="li092211">复制微信号</button>
-            <span class="wc-note">加李琰微信，备注「DEUCE」即可。</span>
+            <div class="wc-row">
+              <span class="wc-id" id="founderWechatId">li092211</span>
+              <button type="button" class="copy-btn" data-copy="li092211">复制微信号</button>
+              <a class="trial-btn" href="https://wa.me/6583358507?text=Hi%20Li%20Yan%2C%20I%27d%20like%20to%20book%20a%20tennis%20trial%20with%20SG%20DEUCE%20CLUB." target="_blank" rel="noopener" aria-label="Book a Trial — WhatsApp 李琰 at +65 8335 8507">Book a Trial · WhatsApp <span aria-hidden="true">→</span></a>
+            </div>
+            <span class="wc-note">加李琰微信，备注「DEUCE」即可；或点 Book a Trial，WhatsApp 预约试课。</span>
           </div>
         </div>
       </div>
