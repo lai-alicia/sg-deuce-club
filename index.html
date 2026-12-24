@@ -253,7 +253,7 @@
   .notes h3{margin:0 0 10px;font-size:12px;letter-spacing:.28em;color:var(--forest)}
   .notes ol{margin:0;padding-left:20px;display:grid;gap:8px}
   .notes li{line-height:1.7;font-size:14.5px;color:var(--ink)}
-  .side-duo{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+  .side-duo{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
   @media(max-width:980px){.side-duo{grid-template-columns:1fr 1fr}}
   @media(max-width:640px){.side-duo{grid-template-columns:1fr}}
   .side-card{border:1px solid var(--line);background:var(--paper);padding:24px 22px}
@@ -306,14 +306,14 @@
   .guestbook-btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;background:var(--lime);border:1px solid #A8C22A;color:var(--forest-deep);font-family:var(--sans);font-weight:800;font-size:16px;letter-spacing:.04em;padding:14px 26px;border-radius:999px;text-decoration:none;white-space:nowrap}
   .guestbook-btn:active{transform:translateY(1px)}
   .guestbook-btn:focus-visible{outline:2px dashed var(--lime);outline-offset:4px}
-
   .guestbook-form{display:grid;gap:14px;min-width:min(420px,100%)}
   .guestbook-form label{display:grid;gap:6px;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--lime-soft)}
   .guestbook-form input,.guestbook-form textarea{width:100%;box-sizing:border-box;border:1px solid #5A7A66;background:#fff;color:var(--forest-deep);font-family:var(--sans);font-size:16px;padding:13px 14px;border-radius:12px}
+  .guestbook-form input:focus,.guestbook-form textarea:focus{outline:2px solid var(--lime);outline-offset:2px;border-color:var(--lime)}
   .guestbook-form textarea{min-height:110px;resize:vertical}
   .guestbook-form button{cursor:pointer;border:1px solid #A8C22A;background:var(--lime);color:var(--forest-deep);font-family:var(--sans);font-weight:800;font-size:16px;padding:14px 26px;border-radius:999px}
   .guestbook-form button:disabled{opacity:.6;cursor:wait}
-  .guestbook-status{margin:0!important;font-size:14px!important;min-height:1.5em}
+  .guestbook-status{margin:0!important;font-size:14px!important;min-height:1.5em;color:var(--lime-soft)!important}
   .hp{position:absolute;left:-9999px;opacity:0;height:0;overflow:hidden}
 
   footer{padding:56px 0 64px;text-align:center}
@@ -584,10 +584,18 @@
     <div class="wrap">
       <p class="kicker">Side Line · 支线生意</p>
       <h2>支线生意</h2>
-      <p class="sub">球场之外，DEUCE CLUB 还认真经营着几条支线：把每一分拍下来的运动摄影、随时开练的发球机，和穿上身的运动服装。</p>
+      <p class="sub">球场之外，DEUCE CLUB 还认真经营着几条支线：组团出发的网球 Sportcation、把每一分拍下来的运动摄影、随时开练的发球机，和穿上身的运动服装。</p>
 
-      <!-- 支线二 & 三 -->
       <div class="side-duo">
+        <div class="side-card">
+          <div class="no">Side Line 01</div>
+          <h3>网球 Sportcation 团<span>TENNIS SPORTCATION</span></h3>
+          <p>DEUCE CLUB 的第一条支线，是组团出发的网球旅行 —— 到雪山庄园打球，把一趟假期过成一场球局。</p>
+          <ul>
+            <li><b>组团打球</b> — 和球友一起出发，一起上场</li>
+            <li><b>雪山庄园</b> — 网球旅行，边玩边练</li>
+          </ul>
+        </div>
         <div class="side-card">
           <div class="no">Side Line 02</div>
           <h3>运动摄影<span>SPORTS PHOTOGRAPHY</span></h3>
@@ -676,7 +684,7 @@
     <div class="wrap">
       <p class="kicker">Guestbook · 留言</p>
       <h2>留言 Guestbook</h2>
-      <p class="sub">有任何意见，可以 comment 到我们的 Notion page —— 活动想法、周边建议、想打的球局，都欢迎留言告诉我们。</p>
+      <p class="sub">有任何意见，可以直接在这里 comment —— 活动想法、周边建议、想打的球局，都欢迎留言告诉我们。</p>
       <div class="guestbook-card">
         <div>
           <div class="lbl">GUESTBOOK · DEUCE CLUB</div>
@@ -810,21 +818,44 @@
 </script>
 <script>
 (function(){
-  var form=document.getElementById('guestbookForm'); if(!form) return;
-  var btn=document.getElementById('guestbookSubmit'), status=document.getElementById('guestbookStatus');
-  form.addEventListener('submit', async function(e){
+  // Guestbook: email + comment form, submitted to the DEUCE comment API,
+  // which writes each留言 into the Notion「DEUCE CLUB 留言」database.
+  var form = document.getElementById('guestbookForm');
+  if(!form) return;
+  var btn = document.getElementById('guestbookSubmit');
+  var status = document.getElementById('guestbookStatus');
+  form.addEventListener('submit', function(e){
     e.preventDefault();
-    var fd=new FormData(form);
-    var payload={name:(fd.get('name')||'').toString().trim(),email:(fd.get('email')||'').toString().trim(),comment:(fd.get('comment')||'').toString().trim(),website:(fd.get('website')||'').toString()};
-    if(!payload.name||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)||!payload.comment){status.textContent='请填好姓名、有效的 Email 和留言。';return;}
-    btn.disabled=true; btn.textContent='提交中…'; status.textContent='';
-    try{
-      var r=await fetch('https://deuce-ball-machine-survey.vercel.app/api/comment',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
-      var d=await r.json().catch(function(){return{}});
-      if(!r.ok||!d.ok) throw new Error(d.error||'提交失败，请稍后再试');
-      form.reset(); status.textContent='✅ 留言已提交，谢谢你！我们会认真看。';
-    }catch(err){ status.textContent='❌ '+(err.message||'提交失败，请稍后再试'); }
-    btn.disabled=false; btn.textContent='提交留言 →';
+    var fd = new FormData(form);
+    var payload = {
+      name: (fd.get('name') || '').toString().trim(),
+      email: (fd.get('email') || '').toString().trim(),
+      comment: (fd.get('comment') || '').toString().trim(),
+      website: (fd.get('website') || '').toString()
+    };
+    if(!payload.name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email) || !payload.comment){
+      status.textContent = '请填好姓名、有效的 Email 和留言。';
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = '提交中…';
+    status.textContent = '';
+    fetch('https://deuce-ball-machine-survey.vercel.app/api/comment', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(payload)
+    }).then(function(r){
+      return r.json().catch(function(){ return {}; }).then(function(d){
+        if(!r.ok || !d.ok) throw new Error(d.error || '提交失败，请稍后再试');
+        form.reset();
+        status.textContent = '✅ 留言已提交，谢谢你！我们会认真看。';
+      });
+    }).catch(function(err){
+      status.textContent = '❌ ' + (err.message || '提交失败，请稍后再试');
+    }).then(function(){
+      btn.disabled = false;
+      btn.textContent = '提交留言 →';
+    });
   });
 })();
 </script>
