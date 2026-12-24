@@ -160,12 +160,15 @@
   .tournament-card .t-title .medal{white-space:nowrap}
   .tournament-card .t-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
   .tournament-card .t-meta span{border:1px solid #4A7260;color:var(--lime-soft);font-size:13px;font-weight:600;letter-spacing:.06em;padding:7px 12px}
-  .tournament-photos{display:grid;grid-template-columns:1.55fr .85fr;gap:18px;margin-top:24px;align-items:start}
+  /* column ratio matches the two images' aspect ratios (4:3 photo, 1000:1218 poster)
+     so both images render at exactly the same height, tops and bottoms level */
+  .tournament-photos{display:grid;grid-template-columns:1.624fr 1fr;gap:18px;margin-top:24px;align-items:stretch}
   @media(max-width:820px){.tournament-photos{grid-template-columns:1fr}}
-  .tournament-photos figure{margin:0;background:var(--paper);border:1px solid #2A5240}
+  .tournament-photos figure{margin:0;background:var(--paper);border:1px solid #2A5240;display:flex;flex-direction:column}
   .tournament-photos img{width:100%}
   .tournament-photos .t-group img{aspect-ratio:4/3;object-fit:cover}
-  .tournament-photos figcaption{padding:12px 16px;font-size:12.5px;letter-spacing:.1em;color:var(--muted);border-top:1px solid var(--line);line-height:1.7}
+  .tournament-photos .t-poster img{aspect-ratio:1000/1218;object-fit:cover}
+  .tournament-photos figcaption{flex:1;padding:12px 16px;font-size:12.5px;letter-spacing:.1em;color:var(--muted);border-top:1px solid var(--line);line-height:1.7}
   @media(max-width:820px){.tournament-photos .t-poster{max-width:460px}}
 
   /* slogans */
