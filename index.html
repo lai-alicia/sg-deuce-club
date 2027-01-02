@@ -508,11 +508,12 @@
   .member-namecard{margin:22px auto 0;max-width:860px;text-align:center}
   .member-namecard img{width:100%;height:auto;display:block;border-radius:18px;object-fit:contain}
   .member-namecard figcaption{margin-top:12px;color:var(--cream);font-family:var(--serif);font-size:20px;letter-spacing:.08em}
-  .charity-photos{display:grid;grid-template-columns:3fr 4fr;gap:18px;align-items:stretch}
-  .charity-photos figure{margin:0;border:1px solid var(--line);background:var(--cream);display:flex;flex-direction:column;height:100%}
-  .charity-photos img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain;display:block}
-  .charity-photos figcaption{flex:1;padding:12px 16px;font-size:12.5px;letter-spacing:.1em;color:var(--muted);border-top:1px solid var(--line);line-height:1.7}
-  @media(max-width:720px){.charity-photos{grid-template-columns:1fr}}
+  .charity-photos{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,4fr);gap:18px;align-items:stretch}
+  .charity-photos figure{margin:0;border:1px solid var(--line);background:var(--cream);display:flex;flex-direction:column;height:100%;min-width:0}
+  .charity-photos img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain;display:block;background:var(--cream)}
+  .charity-photos figcaption{flex:1;padding:12px 16px;font-size:12.5px;letter-spacing:.1em;color:var(--muted);border-top:1px solid var(--line);line-height:1.7;overflow-wrap:break-word}
+  .charity-photos figcaption a{overflow-wrap:anywhere}
+  @media(max-width:720px){#charity .tournament-card{padding:20px 12px}.charity-photos{grid-template-columns:minmax(0,3fr) minmax(0,4fr);gap:10px}.charity-photos figcaption{padding:9px 10px;font-size:11px;letter-spacing:.02em;line-height:1.55}}
 
   /* compact logo / name-card grids — ready for many brands, partners, members */
   .group-label{display:flex;align-items:center;gap:14px;margin:26px 0 14px;color:var(--lime-soft);font-size:12px;font-weight:700;letter-spacing:.3em}
